@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sistem Absensi Digital - SD Negeri 50 OKU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f7f5;
+      --bg-card: #ffffff;
+      --bg-input: #f1f5f9;
+      --bg-input-focus: #ffffff;
+      --primary: #16a34a;
+      --primary-emerald: #22a06b;
+      --primary-dark: #15803d;
+      --primary-soft: #dcfce7;
+      --primary-ring: rgba(22, 163, 74, 0.18);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-soft: #e2e8f0;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 12px 28px rgba(22, 163, 74, 0.14);
+      --radius-card: 20px;
+      --radius-input: 12px;
+      --transition-base: all 0.2s ease;
+
+      /* Badge Status Colors */
+      --hadir-bg: #dcfce7;
+      --hadir-text: #15803d;
+      --sakit-bg: #fef3c7;
+      --sakit-text: #b45309;
+      --izin-bg: #e0f2fe;
+      --izin-text: #0369a1;
+      --alpa-bg: #fee2e2;
+      --alpa-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= LOGIN SCREEN (NATURE CLEAN INSPIRED) ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #dcfce7 0%, #f4f7f5 48%, #eef4f0 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border-radius: 26px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      animation: fadeSlideUp 0.45s ease;
+    }
+
+    .login-hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-emerald) 100%);
+      padding: 36px 28px 46px 28px;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Dekorasi organik lembut bernuansa alam */
+    .login-hero::before {
+      content: '';
+      position: absolute;
+      top: -36px;
+      right: -36px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .login-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: var(--bg-card);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    .school-badge-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px auto;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-hero h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .login-hero p {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    .login-body {
+      padding: 12px 28px 30px 28px;
+    }
+
+    .login-welcome {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-welcome h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .login-welcome span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= FORM & INPUT CONTROLS ================= */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon-left {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      transition: var(--transition-base);
+    }
+
+    .input-icon-right {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      transition: var(--transition-base);
+    }
+
+    .input-icon-right:hover {
+      color: var(--primary);
+      background: rgba(22, 163, 74, 0.08);
+    }
+
+    .form-control {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background-color: var(--bg-input);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-input);
+      outline: none;
+      transition: var(--transition-base);
+    }
+
+    .form-control.has-left-icon {
+      padding-left: 42px;
+    }
+
+    .form-control.has-right-icon {
+      padding-right: 42px;
+    }
+
+    .form-control:hover {
+      background-color: #e8eef4;
+    }
+
+    .form-control:focus {
+      background-color: var(--bg-input-focus);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-ring);
+    }
+
+    .input-icon-wrap:focus-within .input-icon-left {
+      color: var(--primary);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    /* ================= BUTTONS & MICRO-INTERACTIONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: var(--radius-input);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-base);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-emerald) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      filter: brightness(1.03);
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-green {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline-green:hover:not(:disabled) {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .api-config-trigger {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .env-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+
+    .env-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: var(--transition-base);
+    }
+
+    .link-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    /* ================= MAIN APP DASHBOARD ================= */
+    .app-shell {
+      display: none;
+      padding-bottom: 48px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-emerald) 100%);
+      color: #ffffff;
+      padding: 20px 20px 68px 20px;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .user-pill {
+        display: inline-flex;
+      }
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-base);
+    }
+
+    .btn-logout:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: -46px auto 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ================= SUMMARY STAT CARDS ================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition-base);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .stat-info span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-info strong {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .stat-hadir .stat-icon { background: var(--hadir-bg); color: var(--hadir-text); }
+    .stat-sakit .stat-icon { background: var(--sakit-bg); color: var(--sakit-text); }
+    .stat-izin .stat-icon { background: var(--izin-bg); color: var(--izin-text); }
+    .stat-alpa .stat-icon { background: var(--alpa-bg); color: var(--alpa-text); }
+
+    /* ================= NAVIGATION TABS ================= */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .tab-btn {
+      height: 42px;
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition-base);
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    /* ================= CARD PANELS ================= */
+    .panel-section {
+      display: none;
+      animation: fadeSlideUp 0.28s ease;
+    }
+
+    .panel-section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Radio Pills Status Kehadiran */
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .status-option input {
+      display: none;
+    }
+
+    .status-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: var(--transition-base);
+    }
+
+    .status-option label:hover {
+      background: #e2e8f0;
+    }
+
+    .status-option input[value="Hadir"]:checked + label {
+      background: var(--hadir-bg);
+      color: var(--hadir-text);
+      border-color: #22c55e;
+    }
+
+    .status-option input[value="Sakit"]:checked + label {
+      background: var(--sakit-bg);
+      color: var(--sakit-text);
+      border-color: #f59e0b;
+    }
+
+    .status-option input[value="Izin"]:checked + label {
+      background: var(--izin-bg);
+      color: var(--izin-text);
+      border-color: #0ea5e9;
+    }
+
+    .status-option input[value="Alpa"]:checked + label {
+      background: var(--alpa-bg);
+      color: var(--alpa-text);
+      border-color: #ef4444;
+    }
+
+    /* ================= MASS ATTENDANCE LIST ================= */
+    .mass-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mass-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition-base);
+    }
+
+    .mass-item:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .mass-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .mass-student-info {
+      flex: 1;
+    }
+
+    .mass-student-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .mass-student-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .already-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .mass-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mass-select {
+      height: 38px;
+      padding: 0 32px 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .mass-select:focus {
+      border-color: var(--primary);
+    }
+
+    .mass-note {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      width: 160px;
+      outline: none;
+    }
+
+    .mass-note:focus {
+      border-color: var(--primary);
+    }
+
+    /* ================= HISTORY & FILTER BAR ================= */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-bar {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      }
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: var(--transition-base);
+    }
+
+    .log-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (min-width: 640px) {
+      .log-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .log-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .log-id {
+      font-family: monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .log-kelas {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .log-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .log-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-width: 78px;
+    }
+
+    .badge-Hadir { background: var(--hadir-bg); color: var(--hadir-text); }
+    .badge-Sakit { background: var(--sakit-bg); color: var(--sakit-text); }
+    .badge-Izin { background: var(--izin-bg); color: var(--izin-text); }
+    .badge-Alpa { background: var(--alpa-bg); color: var(--alpa-text); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: #f8fafc;
+      border-radius: 16px;
+      border: 1px dashed var(--border-soft);
+    }
+
+    /* ================= CUSTOM TOAST & MODAL ================= */
+    .toast-container {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      left: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      max-width: 380px;
+      width: 100%;
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      border-left: 5px solid var(--primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .toast-item.error {
+      border-left-color: #ef4444;
+    }
+
+    .toast-item.warning {
+      border-left-color: #f59e0b;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- MODAL KONFIGURASI API URL (KHUSUS DEPLOYMENT GITHUB PAGES) -->
+  <div id="apiConfigModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title">Pengaturan Koneksi Server</h3>
+      <p class="modal-desc">
+        Jika aplikasi diakses melalui <strong>GitHub Pages</strong>, tempelkan URL Web App Google Apps Script (<code>/exec</code>) di bawah ini agar terhubung ke Google Sheets.
+      </p>
+      <form onsubmit="event.preventDefault(); saveGasApiUrl();">
+        <div class="form-group">
+          <label class="form-label" for="inputGasUrl">URL Google Apps Script Web App</label>
+          <input
+            type="url"
+            id="inputGasUrl"
+            class="form-control"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeApiModal()">Tutup</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan URL</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KUSTOM (PENGGANTI CONFIRM BAWAAN) -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="confirmTitle" class="modal-title">Konfirmasi</h3>
+      <p id="confirmMessage" class="modal-desc">Apakah Anda yakin ingin melanjutkan?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeConfirmModal(false)">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeConfirmModal(true)">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+  <section id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-hero">
+        <div class="school-badge-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </div>
+        <h1>SD Negeri 50 OKU</h1>
+        <p>Sistem Absensi Digital Terpadu</p>
+      </div>
+
+      <div class="login-body">
+        <div class="login-welcome">
+          <h2>Selamat Datang</h2>
+          <span>Masuk menggunakan akun guru atau operator sekolah</span>
+        </div>
+
+        <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">NIP / Username</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="loginUsername"
+                class="form-control has-left-icon"
+                placeholder="Masukkan NIP atau Username"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Kata Sandi</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-control has-left-icon has-right-icon"
+                placeholder="Masukkan Kata Sandi"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="input-icon-right" onclick="togglePasswordVisibility()" title="Tampilkan/Sembunyikan Sandi">
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-full" style="margin-top: 8px;">
+            Masuk ke Aplikasi
+          </button>
+        </form>
+
+        <div class="api-config-trigger">
+          <span class="env-badge">
+            <span class="env-dot"></span>
+            <span id="envStatusLabel">Mendeteksi Mode...</span>
+          </span>
+          <button type="button" class="link-btn" onclick="openApiModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            API GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. HALAMAN DASHBOARD UTAMA ==================== -->
+  <div id="dashboardView" class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <div class="brand-logo-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">SD Negeri 50 OKU</div>
+            <div class="brand-sub" id="headerClockWib">Absensi Digital Sekolah</div>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <div class="user-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="activeUserLabel">Petugas</span>
+          </div>
+          <button type="button" class="btn-logout" onclick="confirmLogout()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KARTU STATISTIK HARIAN -->
+      <div class="stats-grid">
+        <div class="stat-card stat-hadir">
+          <div class="stat-info">
+            <span>Hadir Hari Ini</span>
+            <strong id="statHadir">0</strong>
+          </div>
+          <div class="stat-icon">H</div>
+        </div>
+        <div class="stat-card stat-sakit">
+          <div class="stat-info">
+            <span>Sakit</span>
+            <strong id="statSakit">0</strong>
+          </div>
+          <div class="stat-icon">S</div>
+        </div>
+        <div class="stat-card stat-izin">
+          <div class="stat-info">
+            <span>Izin</span>
+            <strong id="statIzin">0</strong>
+          </div>
+          <div class="stat-icon">I</div>
+        </div>
+        <div class="stat-card stat-alpa">
+          <div class="stat-info">
+            <span>Alpa</span>
+            <strong id="statAlpa">0</strong>
+          </div>
+          <div class="stat-icon">A</div>
+        </div>
+      </div>
+
+      <!-- TAB NAVIGASI -->
+      <nav class="nav-tabs">
+        <button type="button" class="tab-btn active" data-tab="tabSingle" onclick="switchTab('tabSingle', this)">
+          Input Cepat
+        </button>
+        <button type="button" class="tab-btn" data-tab="tabMassal" onclick="switchTab('tabMassal', this)">
+          Absen Kelas
+        </button>
+        <button type="button" class="tab-btn" data-tab="tabRiwayat" onclick="switchTab('tabRiwayat', this)">
+          Riwayat Log
+        </button>
+      </nav>
+
+      <!-- TAB 1: INPUT ABSENSI HARIAN SATUAN -->
+      <section id="tabSingle" class="panel-section active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Catat Kehadiran Harian</h2>
+              <p class="card-subtitle">Input absensi individu siswa atau guru SD Negeri 50 OKU</p>
+            </div>
+          </div>
+
+          <form id="singleAbsensiForm" onsubmit="event.preventDefault(); handleSingleSubmit();">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="singleTanggal">Tanggal Absensi</label>
+                <input type="date" id="singleTanggal" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="singleKategori">Kategori / Kelas</label>
+                <select id="singleKategori" class="form-control" onchange="loadSinglePesertaDropdown()" required>
+                  <option value="">-- Pilih Kategori / Kelas --</option>
+                  <option value="Guru & Staf">Guru &amp; Staf</option>
+                  <option value="Kelas 1">Kelas 1</option>
+                  <option value="Kelas 2">Kelas 2</option>
+                  <option value="Kelas 3">Kelas 3</option>
+                  <option value="Kelas 4">Kelas 4</option>
+                  <option value="Kelas 5">Kelas 5</option>
+                  <option value="Kelas 6">Kelas 6</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="singlePeserta">Nama Siswa / Guru</label>
+              <select id="singlePeserta" class="form-control" required>
+                <option value="">-- Pilih Kategori / Kelas Terlebih Dahulu --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status Kehadiran</label>
+              <div class="status-pills">
+                <div class="status-option">
+                  <input type="radio" name="singleStatus" id="stHadir" value="Hadir" checked />
+                  <label for="stHadir">Hadir</label>
+                </div>
+                <div class="status-option">
+                  <input type="radio" name="singleStatus" id="stSakit" value="Sakit" />
+                  <label for="stSakit">Sakit</label>
+                </div>
+                <div class="status-option">
+                  <input type="radio" name="singleStatus" id="stIzin" value="Izin" />
+                  <label for="stIzin">Izin</label>
+                </div>
+                <div class="status-option">
+                  <input type="radio" name="singleStatus" id="stAlpa" value="Alpa" />
+                  <label for="stAlpa">Alpa</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="singleKeterangan">Catatan / Keterangan (Opsional)</label>
+              <input
+                type="text"
+                id="singleKeterangan"
+                class="form-control"
+                placeholder="Contoh: Surat izin wali murid, sakit demam, dll."
+              />
+            </div>
+
+            <button type="submit" id="btnSingleSave" class="btn btn-primary btn-full">
+              Simpan Kehadiran
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: ABSENSI MASSAL PER KELAS -->
+      <section id="tabMassal" class="panel-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Absensi Cepat per Kelas</h2>
+              <p class="card-subtitle">Tandai status seluruh siswa atau guru dalam satu kelas sekaligus</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="massTanggal">Tanggal</label>
+              <input type="date" id="massTanggal" class="form-control" onchange="loadMassPesertaList()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="massKategori">Pilih Kelas / Unit</label>
+              <select id="massKategori" class="form-control" onchange="loadMassPesertaList()">
+                <option value="">-- Pilih Kelas / Unit --</option>
+                <option value="Guru & Staf">Guru &amp; Staf</option>
+                <option value="Kelas 1">Kelas 1</option>
+                <option value="Kelas 2">Kelas 2</option>
+                <option value="Kelas 3">Kelas 3</option>
+                <option value="Kelas 4">Kelas 4</option>
+                <option value="Kelas 5">Kelas 5</option>
+                <option value="Kelas 6">Kelas 6</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="massToolbar" style="display: none; margin-top: 6px; margin-bottom: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span id="massCounterLabel" style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">0 Peserta</span>
+            <button type="button" class="btn btn-outline-green btn-sm" onclick="setAllMassStatus('Hadir')">
+              Tandai Semua Hadir
+            </button>
+          </div>
+
+          <!-- Daftar peserta massal dirender dinamis di sini -->
+          <div id="massListContainer" class="mass-list">
+            <div class="empty-state">Silakan pilih Kelas / Unit di atas untuk menampilkan daftar nama.</div>
+          </div>
+
+          <div id="massSubmitWrap" style="display: none; margin-top: 18px;">
+            <button type="button" id="btnMassSave" class="btn btn-primary btn-full" onclick="handleMassSubmit()">
+              Simpan Semua Absensi Kelas
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: RIWAYAT & REKAP ABSENSI (PAGINATED & BACKEND SEARCH) -->
+      <section id="tabRiwayat" class="panel-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Riwayat Log Absensi</h2>
+              <p class="card-subtitle" id="historyTotalLabel">Menampilkan data kehadiran terbaru</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetAndLoadLogs()">
+              Muat Ulang
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              type="text"
+              id="filterSearch"
+              class="form-control"
+              placeholder="Cari nama atau ID absensi..."
+              oninput="onSearchInputDebounced()"
+            />
+            <input
+              type="date"
+              id="filterTanggal"
+              class="form-control"
+              onchange="resetAndLoadLogs()"
+            />
+            <select id="filterKelas" class="form-control" onchange="resetAndLoadLogs()">
+              <option value="SEMUA">Semua Kelas / Unit</option>
+              <option value="Guru & Staf">Guru &amp; Staf</option>
+              <option value="Kelas 1">Kelas 1</option>
+              <option value="Kelas 2">Kelas 2</option>
+              <option value="Kelas 3">Kelas 3</option>
+              <option value="Kelas 4">Kelas 4</option>
+              <option value="Kelas 5">Kelas 5</option>
+              <option value="Kelas 6">Kelas 6</option>
+            </select>
+            <select id="filterStatus" class="form-control" onchange="resetAndLoadLogs()">
+              <option value="SEMUA">Semua Status</option>
+              <option value="Hadir">Hadir</option>
+              <option value="Sakit">Sakit</option>
+              <option value="Izin">Izin</option>
+              <option value="Alpa">Alpa</option>
+            </select>
+          </div>
+
+          <!-- Kosongkan data hardcoded di HTML; diisi dinamis dari backend -->
+          <div id="logListContainer" class="log-list"></div>
+
+          <div id="loadMoreWrap" style="display: none; margin-top: 16px; text-align: center;">
+            <button type="button" id="btnLoadMore" class="btn btn-outline-green btn-sm" onclick="loadMoreLogs()">
+              Muat Lebih Banyak
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * ========================================================================
+     * KONFIGURASI HYBRID DEPLOYMENT (GOOGLE APPS SCRIPT & GITHUB PAGES)
+     * Isi konstanta DEFAULT_GAS_API_URL dengan URL Web App (/exec) Anda
+     * sebelum melakukan push ke repository GitHub Pages.
+     * ========================================================================
+     */
+    var DEFAULT_GAS_API_URL = '';
+    var STORAGE_KEY_API = 'sdn50oku_gas_api_url';
+    var STORAGE_KEY_USER = 'sdn50oku_active_user';
+
+    // State Global Aplikasi
+    var appState = {
+      user: null,
+      stats: { Hadir: 0, Sakit: 0, Izin: 0, Alpa: 0 },
+      singlePesertaCache: [],
+      massPesertaList: [],
+      logs: [],
+      offset: 0,
+      limit: 20,
+      hasMore: false,
+      isLoadingLogs: false,
+      searchTimer: null,
+      confirmCallback: null
+    };
+
+    /**
+     * Inisialisasi saat halaman selesai dimuat.
+     */
+    document.addEventListener('DOMContentLoaded', function () {
+      initDates();
+      updateEnvironmentIndicator();
+      startWibClock();
+
+      // Cek sesi pengguna tersimpan
+      try {
+        var savedUser = sessionStorage.getItem(STORAGE_KEY_USER);
+        if (savedUser) {
+          appState.user = JSON.parse(savedUser);
+          enterDashboard();
+        }
+      } catch (e) {
+        sessionStorage.removeItem(STORAGE_KEY_USER);
+      }
+    });
+
+    /**
+     * Mengatur tanggal default hari ini pada seluruh input tanggal.
+     */
+    function initDates() {
+      var todayIso = getTodayIsoDate();
+      document.getElementById('singleTanggal').value = todayIso;
+      document.getElementById('massTanggal').value = todayIso;
+      document.getElementById('filterTanggal').value = todayIso;
+    }
+
+    function getTodayIsoDate() {
+      var now = new Date();
+      var year = now.getFullYear();
+      var month = String(now.getMonth() + 1).padStart(2, '0');
+      var day = String(now.getDate()).padStart(2, '0');
+      return year + '-' + month + '-' + day;
+    }
+
+    function formatIsoToIndo(isoStr) {
+      if (!isoStr || isoStr.indexOf('-') === -1) return isoStr;
+      var parts = isoStr.split('-');
+      return parts[2] + '/' + parts[1] + '/' + parts[0];
+    }
+
+    /**
+     * Menampilkan jam real-time WIB di header dashboard.
+     */
+    function startWibClock() {
+      function updateClock() {
+        var el = document.getElementById('headerClockWib');
+        if (!el) return;
+        try {
+          var formatter = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            weekday: 'long',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          el.textContent = formatter.format(new Date()) + ' WIB';
+        } catch (err) {
+          el.textContent = 'Absensi Digital SD Negeri 50 OKU';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+    }
+
+    /**
+     * Mendeteksi apakah aplikasi berjalan di Google Apps Script atau GitHub Pages / Canvas.
+     */
+    function isAppsScriptEnv() {
+      return typeof google !== 'undefined' && google.script && google.script.run;
+    }
+
+    function getConfiguredApiUrl() {
+      var stored = localStorage.getItem(STORAGE_KEY_API);
+      return (stored && stored.trim()) ? stored.trim() : DEFAULT_GAS_API_URL.trim();
+    }
+
+    function updateEnvironmentIndicator() {
+      var label = document.getElementById('envStatusLabel');
+      if (!label) return;
+
+      if (isAppsScriptEnv()) {
+        label.textContent = 'Apps Script Direct';
+      } else if (getConfiguredApiUrl()) {
+        label.textContent = 'GitHub / API Connected';
+      } else {
+        label.textContent = 'Mode Preview / Belum Set URL';
+      }
+    }
+
+    /**
+     * HYBRID TRANSPORT ADAPTER (callServer)
+     * Secara otomatis menggunakan google.script.run saat di Apps Script,
+     * atau menggunakan fetch() POST saat di-deploy ke GitHub Pages.
+     */
+    function callServer(action, payload) {
+      return new Promise(function (resolve, reject) {
+        // 1. Jalur Langsung Google Apps Script
+        if (isAppsScriptEnv()) {
+          try {
+            var runner = google.script.run
+              .withSuccessHandler(function (res) {
+                resolve(res);
+              })
+              .withFailureHandler(function (err) {
+                reject(new Error(err && err.message ? err.message : 'Gagal menghubungi server Apps Script.'));
+              });
+
+            if (action === 'loginUser') {
+              runner.loginUser(payload.username, payload.password);
+            } else if (action === 'getPesertaByKelas') {
+              runner.getPesertaByKelas(payload.kategoriKelas, payload.tanggal);
+            } else if (action === 'submitAbsensiSingle') {
+              runner.submitAbsensiSingle(payload);
+            } else if (action === 'submitAbsensiMassal') {
+              runner.submitAbsensiMassal(payload);
+            } else if (action === 'getLogAbsensiPaginated') {
+              runner.getLogAbsensiPaginated(payload);
+            } else {
+              reject(new Error('Action tidak dikenal: ' + action));
+            }
+          } catch (e) {
+            reject(e);
+          }
+          return;
+        }
+
+        // 2. Jalur Fetch API untuk GitHub Pages / Hosting Statis
+        var apiUrl = getConfiguredApiUrl();
+        if (!apiUrl) {
+          reject(new Error('URL Server Apps Script belum diatur. Klik tombol "API GitHub" di bawah form login untuk memasukkan URL Web App (/exec).'));
+          return;
+        }
+
+        fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify({
+            action: action,
+            payload: payload
+          })
+        })
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('HTTP Error ' + response.status);
+            }
+            return response.json();
+          })
+          .then(function (jsonRes) {
+            resolve(jsonRes);
+          })
+          .catch(function (err) {
+            reject(new Error('Koneksi ke server gagal: ' + err.message));
+          });
+      });
+    }
+
+    /**
+     * Modal Pengaturan URL Apps Script untuk GitHub Pages
+     */
+    function openApiModal() {
+      document.getElementById('inputGasUrl').value = getConfiguredApiUrl();
+      document.getElementById('apiConfigModal').classList.add('open');
+    }
+
+    function closeApiModal() {
+      document.getElementById('apiConfigModal').classList.remove('open');
+    }
+
+    function saveGasApiUrl() {
+      var val = String(document.getElementById('inputGasUrl').value || '').trim();
+      if (val && val.indexOf('https://script.google.com/') !== 0) {
+        showToast('URL harus diawali https://script.google.com/...', 'error');
+        return;
+      }
+      if (val) {
+        localStorage.setItem(STORAGE_KEY_API, val);
+        showToast('URL API Apps Script berhasil disimpan!', 'success');
+      } else {
+        localStorage.removeItem(STORAGE_KEY_API);
+        showToast('URL API dihapus dari penyimpanan lokal.', 'warning');
+      }
+      updateEnvironmentIndicator();
+      closeApiModal();
+    }
+
+    /**
+     * Toggle tampilkan/sembunyikan password di halaman login
+     */
+    function togglePasswordVisibility() {
+      var pwdInput = document.getElementById('loginPassword');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+      } else {
+        pwdInput.type = 'password';
+      }
+    }
+
+    /**
+     * Proses Login Pengguna
+     */
+    function handleLogin() {
+      var username = String(document.getElementById('loginUsername').value || '').trim();
+      var password = String(document.getElementById('loginPassword').value || '').trim();
+      var btn = document.getElementById('btnLoginSubmit');
+
+      if (!username || !password) {
+        showToast('Harap isi NIP/Username dan Kata Sandi.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Memverifikasi...';
+
+      callServer('loginUser', { username: username, password: password })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Masuk ke Aplikasi';
+
+          if (res && res.success && res.user) {
+            appState.user = res.user;
+            sessionStorage.setItem(STORAGE_KEY_USER, JSON.stringify(res.user));
+            showToast(res.message || 'Login berhasil!', 'success');
+            enterDashboard();
+          } else {
+            showToast((res && res.message) || 'Login gagal. Periksa akun Anda.', 'error');
+          }
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Masuk ke Aplikasi';
+          showToast(err.message, 'error');
+        });
+    }
+
+    /**
+     * Masuk ke tampilan Dashboard utama setelah login berhasil
+     */
+    function enterDashboard() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('dashboardView').style.display = 'block';
+      document.getElementById('activeUserLabel').textContent = appState.user.namaLengkap;
+      resetAndLoadLogs();
+    }
+
+    /**
+     * Konfirmasi & Proses Logout menggunakan Modal Kustom
+     */
+    function confirmLogout() {
+      openConfirmModal(
+        'Keluar dari Aplikasi',
+        'Apakah Anda yakin ingin mengakhiri sesi dan keluar dari akun ini?',
+        function (confirmed) {
+          if (confirmed) {
+            appState.user = null;
+            sessionStorage.removeItem(STORAGE_KEY_USER);
+            document.getElementById('dashboardView').style.display = 'none';
+            document.getElementById('loginView').style.display = 'flex';
+            document.getElementById('loginPassword').value = '';
+            showToast('Anda telah keluar dari aplikasi.', 'success');
+          }
+        }
+      );
+    }
+
+    /**
+     * Navigasi Tab Dashboard
+     */
+    function switchTab(tabId, btnEl) {
+      var panels = document.querySelectorAll('.panel-section');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove('active');
+      }
+      var tabs = document.querySelectorAll('.tab-btn');
+      for (var j = 0; j < tabs.length; j++) {
+        tabs[j].classList.remove('active');
+      }
+
+      document.getElementById(tabId).classList.add('active');
+      if (btnEl) {
+        btnEl.classList.add('active');
+      }
+    }
+
+    /**
+     * Memuat dropdown nama siswa/guru pada Tab Input Cepat
+     */
+    function loadSinglePesertaDropdown() {
+      var kategori = String(document.getElementById('singleKategori').value || '');
+      var tanggal = String(document.getElementById('singleTanggal').value || '');
+      var selectEl = document.getElementById('singlePeserta');
+
+      if (!kategori) {
+        selectEl.innerHTML = '<option value="">-- Pilih Kategori / Kelas Terlebih Dahulu --</option>';
+        appState.singlePesertaCache = [];
+        return;
+      }
+
+      selectEl.innerHTML = '<option value="">Memuat daftar nama...</option>';
+      selectEl.disabled = true;
+
+      callServer('getPesertaByKelas', { kategoriKelas: kategori, tanggal: tanggal })
+        .then(function (res) {
+          selectEl.disabled = false;
+          if (!res || !res.success) {
+            selectEl.innerHTML = '<option value="">Gagal memuat data</option>';
+            showToast((res && res.message) || 'Gagal memuat daftar nama.', 'error');
+            return;
+          }
+
+          appState.singlePesertaCache = res.data || [];
+          if (appState.singlePesertaCache.length === 0) {
+            selectEl.innerHTML = '<option value="">Belum ada data aktif di kategori ini</option>';
+            return;
+          }
+
+          var htmlOptions = '<option value="">-- Pilih Nama Siswa / Guru --</option>';
+          for (var i = 0; i < appState.singlePesertaCache.length; i++) {
+            var p = appState.singlePesertaCache[i];
+            var suffix = p.sudahAbsen ? ' [Sudah: ' + escapeHtml(p.statusHariIni) + ']' : '';
+            htmlOptions += '<option value="' + escapeHtml(p.idPeserta) + '">' + escapeHtml(p.namaLengkap) + suffix + '</option>';
+          }
+          selectEl.innerHTML = htmlOptions;
+        })
+        .catch(function (err) {
+          selectEl.disabled = false;
+          selectEl.innerHTML = '<option value="">Gagal terhubung ke server</option>';
+          showToast(err.message, 'error');
+        });
+    }
+
+    /**
+     * Menyimpan absensi satuan + Optimistic UI Update
+     */
+    function handleSingleSubmit() {
+      var tanggal = String(document.getElementById('singleTanggal').value || '').trim();
+      var kategoriKelas = String(document.getElementById('singleKategori').value || '').trim();
+      var idPeserta = String(document.getElementById('singlePeserta').value || '').trim();
+      var keterangan = String(document.getElementById('singleKeterangan').value || '').trim();
+
+      var statusRadios = document.getElementsByName('singleStatus');
+      var statusKehadiran = 'Hadir';
+      for (var i = 0; i < statusRadios.length; i++) {
+        if (statusRadios[i].checked) {
+          statusKehadiran = String(statusRadios[i].value);
+          break;
+        }
+      }
+
+      if (!tanggal || !kategoriKelas || !idPeserta) {
+        showToast('Lengkapi Tanggal, Kelas, dan Nama Peserta terlebih dahulu.', 'error');
+        return;
+      }
+
+      var namaLengkap = '';
+      for (var j = 0; j < appState.singlePesertaCache.length; j++) {
+        if (appState.singlePesertaCache[j].idPeserta === idPeserta) {
+          namaLengkap = appState.singlePesertaCache[j].namaLengkap;
+          break;
+        }
+      }
+
+      var petugasInput = appState.user ? appState.user.namaLengkap : 'Admin';
+      var btn = document.getElementById('btnSingleSave');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+
+      // OPTIMISTIC UI: Perbarui statistik & daftar riwayat lokal secara instan
+      var optimisticRecord = {
+        idAbsensi: 'MENYIMPAN...',
+        tanggal: formatIsoToIndo(tanggal),
+        waktuInput: 'Baru saja',
+        idPeserta: idPeserta,
+        namaLengkap: namaLengkap,
+        kategoriKelas: kategoriKelas,
+        statusKehadiran: statusKehadiran,
+        keterangan: keterangan || '-',
+        petugasInput: petugasInput
+      };
+
+      applyOptimisticAdd([optimisticRecord]);
+
+      // Reset input keterangan & pilihan nama
+      document.getElementById('singlePeserta').value = '';
+      document.getElementById('singleKeterangan').value = '';
+      document.getElementById('stHadir').checked = true;
+
+      callServer('submitAbsensiSingle', {
+        tanggal: tanggal,
+        idPeserta: idPeserta,
+        namaLengkap: namaLengkap,
+        kategoriKelas: kategoriKelas,
+        statusKehadiran: statusKehadiran,
+        keterangan: keterangan,
+        petugasInput: petugasInput
+      })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Kehadiran';
+
+          if (res && res.success && res.record) {
+            // Ganti placeholder ID sementara dengan ID resmi dari server
+            if (appState.logs.length > 0 && appState.logs[0].idAbsensi === 'MENYIMPAN...') {
+              appState.logs[0] = res.record;
+              renderLogsList();
+            }
+            showToast(res.message || 'Absensi berhasil disimpan!', 'success');
+            loadSinglePesertaDropdown();
+          } else {
+            showToast((res && res.message) || 'Gagal menyimpan absensi.', 'error');
+            resetAndLoadLogs();
+          }
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Kehadiran';
+          showToast(err.message, 'error');
+          resetAndLoadLogs();
+        });
+    }
+
+    /**
+     * Memuat daftar peserta untuk Tab Absensi Massal per Kelas
+     */
+    function loadMassPesertaList() {
+      var kategori = String(document.getElementById('massKategori').value || '');
+      var tanggal = String(document.getElementById('massTanggal').value || '');
+      var container = document.getElementById('massListContainer');
+      var toolbar = document.getElementById('massToolbar');
+      var submitWrap = document.getElementById('massSubmitWrap');
+
+      if (!kategori) {
+        container.innerHTML = '<div class="empty-state">Silakan pilih Kelas / Unit di atas untuk menampilkan daftar nama.</div>';
+        toolbar.style.display = 'none';
+        submitWrap.style.display = 'none';
+        return;
+      }
+
+      container.innerHTML = '<div class="empty-state">Memuat daftar peserta ' + escapeHtml(kategori) + '...</div>';
+      toolbar.style.display = 'none';
+      submitWrap.style.display = 'none';
+
+      callServer('getPesertaByKelas', { kategoriKelas: kategori, tanggal: tanggal })
+        .then(function (res) {
+          if (!res || !res.success) {
+            container.innerHTML = '<div class="empty-state">Gagal memuat daftar peserta.</div>';
+            showToast((res && res.message) || 'Terjadi kesalahan.', 'error');
+            return;
+          }
+
+          appState.massPesertaList = res.data || [];
+          if (appState.massPesertaList.length === 0) {
+            container.innerHTML = '<div class="empty-state">Belum ada data aktif pada ' + escapeHtml(kategori) + '.</div>';
+            return;
+          }
+
+          toolbar.style.display = 'flex';
+          submitWrap.style.display = 'block';
+          document.getElementById('massCounterLabel').textContent = appState.massPesertaList.length + ' Peserta Ditemukan';
+
+          renderMassList();
+        })
+        .catch(function (err) {
+          container.innerHTML = '<div class="empty-state">Gagal terhubung ke server.</div>';
+          showToast(err.message, 'error');
+        });
+    }
+
+    /**
+     * Merender daftar absensi massal menggunakan String Concatenation murni (bebas nested backtick)
+     */
+    function renderMassList() {
+      var container = document.getElementById('massListContainer');
+      var list = appState.massPesertaList;
+      var html = '';
+
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var defaultStatus = item.sudahAbsen ? item.statusHariIni : 'Hadir';
+        var alreadyBadge = item.sudahAbsen
+          ? '<span class="already-tag">Tercatat: ' + escapeHtml(item.statusHariIni) + '</span>'
+          : '';
+
+        html += '<div class="mass-item">' +
+          '<div class="mass-student-info">' +
+            '<div class="mass-student-name">' + (i + 1) + '. ' + escapeHtml(item.namaLengkap) + '</div>' +
+            '<div class="mass-student-meta">' +
+              '<span>NISN/NIP: ' + escapeHtml(item.nisnNip) + '</span>' +
+              alreadyBadge +
+            '</div>' +
+          '</div>' +
+          '<div class="mass-controls">' +
+            '<select id="massStatus_' + i + '" class="mass-select">' +
+              '<option value="Hadir"' + (defaultStatus === 'Hadir' ? ' selected' : '') + '>Hadir</option>' +
+              '<option value="Sakit"' + (defaultStatus === 'Sakit' ? ' selected' : '') + '>Sakit</option>' +
+              '<option value="Izin"' + (defaultStatus === 'Izin' ? ' selected' : '') + '>Izin</option>' +
+              '<option value="Alpa"' + (defaultStatus === 'Alpa' ? ' selected' : '') + '>Alpa</option>' +
+            '</select>' +
+            '<input type="text" id="massKet_' + i + '" class="mass-note" placeholder="Keterangan..." value="' + escapeHtml(item.keteranganHariIni === '-' ? '' : item.keteranganHariIni) + '" />' +
+          '</div>' +
+        '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function setAllMassStatus(statusVal) {
+      for (var i = 0; i < appState.massPesertaList.length; i++) {
+        var sel = document.getElementById('massStatus_' + i);
+        if (sel) {
+          sel.value = statusVal;
+        }
+      }
+      showToast('Seluruh status peserta diatur ke ' + statusVal, 'success');
+    }
+
+    /**
+     * Menyimpan absensi massal satu kelas sekaligus + Optimistic UI
+     */
+    function handleMassSubmit() {
+      var list = appState.massPesertaList;
+      if (!list || list.length === 0) return;
+
+      var tanggal = String(document.getElementById('massTanggal').value || '').trim();
+      var petugasInput = appState.user ? appState.user.namaLengkap : 'Admin';
+      var itemsPayload = [];
+      var optimisticRecords = [];
+      var indoDate = formatIsoToIndo(tanggal);
+
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        var stEl = document.getElementById('massStatus_' + i);
+        var ketEl = document.getElementById('massKet_' + i);
+
+        var stVal = stEl ? String(stEl.value) : 'Hadir';
+        var ketVal = ketEl ? String(ketEl.value).trim() : '';
+
+        itemsPayload.push({
+          idPeserta: p.idPeserta,
+          namaLengkap: p.namaLengkap,
+          kategoriKelas: p.kategoriKelas,
+          statusKehadiran: stVal,
+          keterangan: ketVal || '-'
+        });
+
+        optimisticRecords.push({
+          idAbsensi: 'MENYIMPAN...',
+          tanggal: indoDate,
+          waktuInput: 'Baru saja',
+          idPeserta: p.idPeserta,
+          namaLengkap: p.namaLengkap,
+          kategoriKelas: p.kategoriKelas,
+          statusKehadiran: stVal,
+          keterangan: ketVal || '-',
+          petugasInput: petugasInput
+        });
+      }
+
+      var btn = document.getElementById('btnMassSave');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Menyimpan ' + itemsPayload.length + ' Data...';
+
+      // Optimistic UI update
+      applyOptimisticAdd(optimisticRecords);
+
+      callServer('submitAbsensiMassal', {
+        tanggal: tanggal,
+        petugasInput: petugasInput,
+        items: itemsPayload
+      })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Semua Absensi Kelas';
+
+          if (res && res.success) {
+            showToast(res.message || 'Absensi massal berhasil disimpan!', 'success');
+            loadMassPesertaList();
+            resetAndLoadLogs();
+          } else {
+            showToast((res && res.message) || 'Gagal menyimpan absensi massal.', 'error');
+            resetAndLoadLogs();
+          }
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Semua Absensi Kelas';
+          showToast(err.message, 'error');
+          resetAndLoadLogs();
+        });
+    }
+
+    /**
+     * Memperbarui statistik & daftar riwayat DOM secara lokal tanpa menunggu reload full DB
+     */
+    function applyOptimisticAdd(newRecords) {
+      var filterTanggalIndo = formatIsoToIndo(String(document.getElementById('filterTanggal').value || ''));
+
+      for (var i = newRecords.length - 1; i >= 0; i--) {
+        var rec = newRecords[i];
+        // Tambah ke statistik jika tanggal sesuai dengan filter aktif
+        if (!filterTanggalIndo || rec.tanggal === filterTanggalIndo) {
+          if (appState.stats.hasOwnProperty(rec.statusKehadiran)) {
+            appState.stats[rec.statusKehadiran]++;
+          }
+          appState.logs.unshift(rec);
+        }
+      }
+
+      renderStatsCards();
+      renderLogsList();
+    }
+
+    function renderStatsCards() {
+      document.getElementById('statHadir').textContent = appState.stats.Hadir || 0;
+      document.getElementById('statSakit').textContent = appState.stats.Sakit || 0;
+      document.getElementById('statIzin').textContent = appState.stats.Izin || 0;
+      document.getElementById('statAlpa').textContent = appState.stats.Alpa || 0;
+    }
+
+    /**
+     * Debounce pencarian agar tidak membanjiri server saat user mengetik
+     */
+    function onSearchInputDebounced() {
+      if (appState.searchTimer) {
+        clearTimeout(appState.searchTimer);
+      }
+      appState.searchTimer = setTimeout(function () {
+        resetAndLoadLogs();
+      }, 380);
+    }
+
+    function resetAndLoadLogs() {
+      appState.offset = 0;
+      appState.logs = [];
+      fetchLogsPage(false);
+    }
+
+    function loadMoreLogs() {
+      if (appState.isLoadingLogs || !appState.hasMore) return;
+      fetchLogsPage(true);
+    }
+
+    /**
+     * Mengambil riwayat absensi secara bertahap (Server-Side Pagination & Filtering)
+     */
+    function fetchLogsPage(isAppend) {
+      if (appState.isLoadingLogs) return;
+      appState.isLoadingLogs = true;
+
+      var container = document.getElementById('logListContainer');
+      var loadMoreWrap = document.getElementById('loadMoreWrap');
+      var btnMore = document.getElementById('btnLoadMore');
+
+      if (!isAppend) {
+        container.innerHTML = '<div class="empty-state">Memuat data riwayat absensi...</div>';
+        loadMoreWrap.style.display = 'none';
+      } else {
+        btnMore.disabled = true;
+        btnMore.textContent = 'Memuat...';
+      }
+
+      var params = {
+        tanggal: String(document.getElementById('filterTanggal').value || '').trim(),
+        kategoriKelas: String(document.getElementById('filterKelas').value || 'SEMUA').trim(),
+        statusKehadiran: String(document.getElementById('filterStatus').value || 'SEMUA').trim(),
+        searchQuery: String(document.getElementById('filterSearch').value || '').trim(),
+        offset: appState.offset,
+        limit: appState.limit
+      };
+
+      callServer('getLogAbsensiPaginated', params)
+        .then(function (res) {
+          appState.isLoadingLogs = false;
+          btnMore.disabled = false;
+          btnMore.textContent = 'Muat Lebih Banyak';
+
+          if (!res || !res.success) {
+            if (!isAppend) {
+              container.innerHTML = '<div class="empty-state">' + escapeHtml((res && res.message) || 'Gagal memuat riwayat.') + '</div>';
+            }
+            return;
+          }
+
+          if (res.stats) {
+            appState.stats = res.stats;
+            renderStatsCards();
+          }
+
+          var incoming = res.data || [];
+          if (isAppend) {
+            appState.logs = appState.logs.concat(incoming);
+          } else {
+            appState.logs = incoming;
+          }
+
+          appState.offset += incoming.length;
+          appState.hasMore = Boolean(res.hasMore);
+
+          document.getElementById('historyTotalLabel').textContent =
+            'Ditemukan ' + (res.total || 0) + ' catatan absensi';
+
+          renderLogsList();
+          loadMoreWrap.style.display = appState.hasMore ? 'block' : 'none';
+        })
+        .catch(function (err) {
+          appState.isLoadingLogs = false;
+          btnMore.disabled = false;
+          btnMore.textContent = 'Muat Lebih Banyak';
+          if (!isAppend) {
+            container.innerHTML = '<div class="empty-state">' + escapeHtml(err.message) + '</div>';
+          }
+          showToast(err.message, 'error');
+        });
+    }
+
+    /**
+     * Merender daftar riwayat log dengan String Concatenation klasik
+     */
+    function renderLogsList() {
+      var container = document.getElementById('logListContainer');
+      var logs = appState.logs;
+
+      if (!logs || logs.length === 0) {
+        container.innerHTML = '<div class="empty-state">Belum ada catatan absensi pada filter yang dipilih.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < logs.length; i++) {
+        var item = logs[i];
+        var statusClean = escapeHtml(item.statusKehadiran);
+        var ketText = item.keterangan && item.keterangan !== '-'
+          ? ' &bull; Ket: ' + escapeHtml(item.keterangan)
+          : '';
+
+        html += '<div class="log-card">' +
+          '<div>' +
+            '<div class="log-top">' +
+              '<span class="log-id">' + escapeHtml(item.idAbsensi) + '</span>' +
+              '<span class="log-kelas">' + escapeHtml(item.kategoriKelas) + '</span>' +
+            '</div>' +
+            '<div class="log-name">' + escapeHtml(item.namaLengkap) + '</div>' +
+            '<div class="log-meta">' +
+              escapeHtml(item.waktuInput) + ' &bull; Petugas: ' + escapeHtml(item.petugasInput) + ketText +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<span class="badge-status badge-' + statusClean + '">' + statusClean + '</span>' +
+          '</div>' +
+        '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    /**
+     * Custom Toast Notification (pengganti alert bawaan)
+     */
+    function showToast(message, type) {
+      var container = document.getElementById('toastContainer');
+      var toast = document.createElement('div');
+      toast.className = 'toast-item ' + (type || 'success');
+      toast.textContent = String(message || '');
+      container.appendChild(toast);
+
+      setTimeout(function () {
+        if (toast.parentNode) {
+          toast.parentNode.removeChild(toast);
+        }
+      }, 3600);
+    }
+
+    /**
+     * Custom Confirmation Modal (pengganti confirm bawaan)
+     */
+    function openConfirmModal(title, message, callback) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      appState.confirmCallback = callback;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeConfirmModal(result) {
+      document.getElementById('confirmModal').classList.remove('open');
+      if (typeof appState.confirmCallback === 'function') {
+        var cb = appState.confirmCallback;
+        appState.confirmCallback = null;
+        cb(result);
+      }
+    }
+
+    /**
+     * Sanitasi HTML untuk mencegah XSS saat render DOM dinamis
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
